@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lynix Online Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">LynixShop</div>
+        <input type="text" class="search-box" id="searchBox" placeholder="Search products...">
+        <button class="search-btn" onclick="searchProducts()">Search</button>
+        
+        <!-- Navigation Dropdown -->
+        <div class="nav-dropdown">
+            <button class="nav-dropdown-btn" onclick="toggleNavDropdown()">☰ Navigation</button>
+            <div class="nav-dropdown-menu" id="navDropdown">
+                <a href="index.html">🏠 Home</a>
+                <a href="login.html">🔐 Login</a>
+                <a href="signup.html">📝 Sign Up</a>
+                <a href="cart.html">🛒 Cart</a>
+                <a href="checkout.html">💳 Checkout</a>
+                <a href="admin.html">⚙️ Admin</a>
+            </div>
+        </div>
+        
+        <a href="cart.html" style="color: white; text-decoration: none; margin-left: 20px; display: flex; align-items: center;">
+            🛒 Cart <span id="cartCount" style="background: #ff9900; padding: 2px 8px; border-radius: 50%; margin-left: 5px;">0</span>
+        </a>
+        <span id="userDisplay" style="color: white; margin-left: 20px;"></span>
+        <button id="authBtn" style="background: #febd69; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-left: 10px;" onclick="toggleAuth()">Login</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Welcome to Lynix's Online Shop</h1>
+        <p>Best products. Best prices.</p>
+    </section>
+
+    <!-- PRODUCTS GRID -->
+    <section class="products-section">
+        <h2>Featured Products</h2>
+
+        <div class="products-container">
+
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="images/product1.jpg" alt="Product Image">
+                <h3>Smartphone</h3>
+                <p>$1000</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="images/product2.jpg" alt="Product Image">
+                <h3>Headphones</h3>
+                <p>$30</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="images/product3.jpg" alt="Product Image">
+                <h3>Smartwatch</h3>
+                <p>$100</p>
+                <button class="buy-btn">Add to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Kevin's Online Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .auth-form button {
+            width: 100%;
+            padding: 12px;
+            background: #ff9900;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .auth-form button:hover {
+            background: #e68900;
+        }
+        .auth-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .auth-link a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .error-message {
+            color: red;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .success-message {
+            color: green;
+            margin: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">KevinShop</div>
+        
+        <!-- Navigation Dropdown -->
+        <div class="nav-dropdown">
+            <button class="nav-dropdown-btn" onclick="toggleNavDropdown()">☰ Navigation</button>
+            <div class="nav-dropdown-menu" id="navDropdown">
+                <a href="index.html">🏠 Home</a>
+                <a href="login.html">🔐 Login</a>
+                <a href="signup.html">📝 Sign Up</a>
+                <a href="cart.html">🛒 Cart</a>
+                <a href="checkout.html">💳 Checkout</a>
+                <a href="admin.html">⚙️ Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="auth-container">
+        <h2 style="text-align: center;">Create Account</h2>
+        <form class="auth-form" id="signupForm">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="text" id="firstName" placeholder="First Name">
+            <input type="text" id="lastName" placeholder="Last Name">
+            <input type="password" id="password" placeholder="Password" required>
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            <button type="submit">Sign Up</button>
+            <div class="error-message" id="errorMsg"></div>
+            <div class="success-message" id="successMsg"></div>
+        </form>
+        <div class="auth-link">
+            Already have an account? <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api'; // Change based on your backend
+
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errorMsg = document.getElementById('errorMsg');
+            const successMsg = document.getElementById('successMsg');
+            errorMsg.textContent = '';
+            successMsg.textContent = '';
+
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                errorMsg.textContent = 'Passwords do not match';
+                return;
+            }
+
+            const userData = {
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                password: password,
+                first_name: document.getElementById('firstName').value,
+                last_name: document.getElementById('lastName').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/auth/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    successMsg.textContent = 'Account created successfully! Redirecting to login...';
+                    setTimeout(() => window.location.href = 'login.html', 2000);
+                } else {
+                    errorMsg.textContent = data.message || 'Sign up failed';
+                }
+            } catch (error) {
+                errorMsg.textContent = 'Error connecting to server';
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
